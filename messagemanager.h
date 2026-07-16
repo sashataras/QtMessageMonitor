@@ -5,12 +5,14 @@
 #include <QVector>
 #include <memory>
 #include "IMessageSource.h"
+#include "messagemodel.h"
 
 class MessageManager : public QObject
 {
     Q_OBJECT
 
     Q_PROPERTY(bool monitoring READ monitoring NOTIFY monitoringChanged)
+    Q_PROPERTY(MessageModel* messageModel READ messageModel CONSTANT)
 
 public:
    explicit MessageManager(
@@ -18,6 +20,8 @@ public:
         QObject* parent = nullptr);
 
    bool monitoring() const;
+
+   MessageModel* messageModel();
 
 public slots:
    void toggleMonitoring();
@@ -33,7 +37,8 @@ private:
     //instead of pointing to the fake message source, we point to
     //anything that implements the interface
 
-    QVector<Message> m_messages;
+    MessageModel m_messageModel;
+
 };
 
 #endif // MESSAGEMANAGER_H
