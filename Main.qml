@@ -72,4 +72,13 @@ ApplicationWindow {
             }
         }
     }
+
+    Connections {
+        target: messageManager
+
+        function onMessageReceived(text) //messageReceived signal
+        {
+            messages = messages.concat([text])
+        }
+    }
 }

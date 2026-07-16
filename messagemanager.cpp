@@ -22,6 +22,8 @@ void MessageManager::addMessage()
 {
     Message message = m_messageSource->nextMessage(); //runtime polymorphism
 
-    qDebug() << message.sender;
-    qDebug() << message.text;
+    m_messages.push_back(message);
+    qDebug() << m_messages.size();
+
+    emit messageReceived(message.text);
 }

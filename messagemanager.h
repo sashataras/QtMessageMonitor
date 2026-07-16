@@ -2,6 +2,7 @@
 #define MESSAGEMANAGER_H
 
 #include <QObject>
+#include <QVector>
 #include <memory>
 #include "IMessageSource.h"
 
@@ -24,13 +25,15 @@ public slots:
 
 signals:
    void monitoringChanged();
-
+   void messageReceived(const QString& text);
 
 private:
     bool m_monitoring;
     std::unique_ptr<IMessageSource> m_messageSource; //now owns an interface
     //instead of pointing to the fake message source, we point to
     //anything that implements the interface
+
+    QVector<Message> m_messages;
 };
 
 #endif // MESSAGEMANAGER_H
