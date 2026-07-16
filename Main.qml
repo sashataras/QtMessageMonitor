@@ -8,6 +8,15 @@ ApplicationWindow {
     visible: true
     title: "Message Monitor"
 
+    property bool monitoring: false //a property. Stores state
+    function toggleMonitoring() { monitoring = !monitoring }
+
+    property var messages: [
+        "Application started",
+        "Waiting for messages",
+        "Ready"
+    ]
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 24
@@ -20,7 +29,8 @@ ApplicationWindow {
         }
 
         Label {
-            text: "Status: Idle"
+            //text: "Status: Idle" --now a property binding:
+            text: monitoring ? "Status: Monitoring" : "Status: Idle"
             font.pixelSize: 18
         }
 
@@ -28,7 +38,8 @@ ApplicationWindow {
             spacing: 12
 
             Button {
-                text: "Start"
+                text: monitoring ? "Stop" : "Start"
+                onClicked: { toggleMonitoring() } // t->f, f->t
             }
 
             Button {
@@ -43,9 +54,12 @@ ApplicationWindow {
             border.width: 1
             radius: 6
 
-            Label {
-                anchors.centerIn: parent
-                text: "No messages received"
+            ListView {
+                anchors.fill: parent
+                model: messages
+                delegate: Label {
+                    text: modelygjygk
+                }
             }
         }
     }
