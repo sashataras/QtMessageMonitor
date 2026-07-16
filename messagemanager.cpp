@@ -1,3 +1,5 @@
 #include "messagemanager.h"
 
-MessageManager::MessageManager() {}
+MessageManager::MessageManager(QObject* parent)
+  : QObject(parent),
+    m_monitoring(false){}

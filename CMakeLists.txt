@@ -10,6 +10,8 @@ qt_standard_project_setup(REQUIRES 6.5)
 
 qt_add_executable(appQtMessageMonitor
     main.cpp
+    MessageManager.cpp
+    MessageManager.h
 )
 
 qt_add_qml_module(appQtMessageMonitor
@@ -18,6 +20,7 @@ qt_add_qml_module(appQtMessageMonitor
     QML_FILES
         Main.qml
         SOURCES messagemanager.h messagemanager.cpp
+        SOURCES Message.h
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

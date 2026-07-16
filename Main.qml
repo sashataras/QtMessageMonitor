@@ -58,7 +58,7 @@ ApplicationWindow {
                 anchors.fill: parent
                 model: messages
                 delegate: Label {
-                    text: modelygjygk
+                    text: modelData
                 }
             }
         }
