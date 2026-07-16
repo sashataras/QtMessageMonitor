@@ -1,10 +1,13 @@
 #ifndef FAKEMESSAGESOURCE_H
 #define FAKEMESSAGESOURCE_H
 
-class FakeMessageSource
+#include "IMessageSource.h"
+
+class FakeMessageSource : public IMessageSource
 {
 public:
-    FakeMessageSource();
+    //FakeMessageSource();
+    Message nextMessage() override;
 };
 
 #endif // FAKEMESSAGESOURCE_H

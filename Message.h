@@ -1,4 +1,10 @@
-#ifndef MESSAGE_H
-#define MESSAGE_H
+#pragma once
 
-#endif // MESSAGE_H
+#include <QString>
+
+struct Message
+{
+    QString sender;
+    QString text;
+    bool encrypted;
+};

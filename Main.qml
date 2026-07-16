@@ -8,8 +8,8 @@ ApplicationWindow {
     visible: true
     title: "Message Monitor"
 
-    property bool monitoring: false //a property. Stores state
-    function toggleMonitoring() { monitoring = !monitoring }
+    //property bool monitoring: false //a property. Stores state
+    //function toggleMonitoring() { monitoring = !monitoring }
 
     property var messages: [
         "Application started",
@@ -30,7 +30,7 @@ ApplicationWindow {
 
         Label {
             //text: "Status: Idle" --now a property binding:
-            text: monitoring ? "Status: Monitoring" : "Status: Idle"
+            text: messageManager.monitoring ? "Status: Monitoring" : "Status: Idle"
             font.pixelSize: 18
         }
 
@@ -38,12 +38,21 @@ ApplicationWindow {
             spacing: 12
 
             Button {
-                text: monitoring ? "Stop" : "Start"
-                onClicked: { toggleMonitoring() } // t->f, f->t
+                text: messageManager.monitoring ? "Stop" : "Start"
+                onClicked: { messageManager.toggleMonitoring() } // t->f, f->t
             }
 
             Button {
                 text: "Clear"
+            }
+
+            Button {
+                text: "Add Fake Message"
+                enabled: messageManager.monitoring
+
+                onClicked: {
+                    messageManager.addMessage()
+                }
             }
         }
 
