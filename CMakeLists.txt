@@ -21,6 +21,9 @@ qt_add_qml_module(appQtMessageMonitor
         Main.qml
         SOURCES messagemanager.h messagemanager.cpp
         SOURCES Message.h
+        SOURCES IMessageSource.h
+        SOURCES
+        SOURCES fakemessagesource.h fakemessagesource.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

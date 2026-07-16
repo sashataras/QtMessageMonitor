@@ -1,0 +1,4 @@
+#ifndef IMESSAGESOURCE_H
+#define IMESSAGESOURCE_H
+
+#endif // IMESSAGESOURCE_H
